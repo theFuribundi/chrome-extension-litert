@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiteRT-LM Chat</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+    <header class="glass-header">
+      <div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-start;">
+        <h1>LiteRT AI (v4)</h1>
+        <span class="developer-header-credit">by Kevin B. McLaughlin</span>
+        <div id="active-models-badge" class="active-models-badge hidden">
+          LLM: Gemma 2B | Embedder: Gecko 110M
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button id="header-clear-btn" class="icon-btn-secondary hidden" title="Reset Session & Clear Chat">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+        </button>
+        <div id="status-indicator" class="status loading">Checking Cache...</div>
+      </div>
+    </header>
+    
+    <!-- Model Setup / Download Manager -->
+    <div id="model-manager" class="model-manager-card">
+      <div class="model-info">
+        <div class="model-icon-wrapper">
+          <svg class="model-icon" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <h2>Local AI Model Setup</h2>
+        <p class="model-desc">Configure your inference and embedding engines. Everything compiles and runs 100% locally in your browser.</p>
+      </div>
+
+      <!-- Section 1: LLM Inference Model -->
+      <div class="setup-section">
+        <h3>1. Inference Model (LLM)</h3>
+        <select id="llm-model-select" class="setup-select">
+          <option value="gemma-4-e2b-it">Gemma-4-E2B-it (2.0 GB)</option>
+          <option value="gemma-4-e4b-it" selected>Gemma-4-E4B-it (3.0 GB)</option>
+        </select>
+        <div id="llm-cache-status" class="sub-cache-status">Checking cache...</div>
+        <div class="section-buttons">
+          <button id="llm-download-btn" class="setup-btn primary hidden">Download</button>
+          <button id="llm-upload-btn" class="setup-btn secondary hidden">Load Local File (.task/.litertlm)</button>
+          <button id="llm-delete-btn" class="setup-btn danger hidden">Delete Cache</button>
+        </div>
+        <input type="file" id="llm-file-input" accept=".task,.litertlm" style="display: none;">
+      </div>
+
+      <!-- Section 2: Hybrid Embedding Model -->
+      <div class="setup-section">
+        <h3>2. Hybrid Embedding Model</h3>
+        <select id="embed-model-select" class="setup-select">
+          <option value="universal-sentence-encoder">Universal Sentence Encoder (Lightweight - 6 MB)</option>
+          <option value="mobilebert-embed" selected>MobileBERT Embedder (High Accuracy - 25 MB)</option>
+        </select>
+        <div id="embed-cache-status" class="sub-cache-status">Checking cache...</div>
+        <div class="section-buttons">
+          <button id="embed-download-btn" class="setup-btn primary hidden">Download</button>
+          <button id="embed-upload-btn" class="setup-btn secondary hidden">Load Local File (.tflite/.task)</button>
+          <button id="embed-delete-btn" class="setup-btn danger hidden">Delete Cache</button>
+        </div>
+        <input type="file" id="embed-file-input" accept=".tflite,.task" style="display: none;">
+      </div>
+
+      <!-- Section 3: Model Temperature (Creativity) -->
+      <div class="setup-section">
+        <h3>3. Model Temperature (Creativity)</h3>
+        <div class="temperature-container">
+          <div class="temp-header">
+            <span id="temp-value-display">Temperature: <strong>0.4</strong></span>
+            <span id="temp-badge" class="temp-badge balanced">Balanced</span>
+          </div>
+          <input type="range" id="temp-slider" min="0.0" max="1.5" step="0.1" value="0.4" class="temp-slider">
+          <p id="temp-guidance" class="temp-guidance">
+            Balanced and standard. Good for general chat, summaries, and structured tasks.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- Download progress details -->
+      <div id="download-progress-container" class="hidden">
+        <div class="progress-details">
+          <span id="download-percentage">0%</span>
+          <span id="download-bytes">0.00 MB / 0.00 MB</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-details-sub">
+          <span id="download-speed">0.0 KB/s</span>
+          <span id="download-eta">Calculating remaining time...</span>
+        </div>
+        <button id="cancel-btn" class="action-btn secondary" style="width: 100%; margin-top: 8px;">Cancel Download</button>
+      </div>
+
+      <!-- Main Loader Button Section -->
+      <div class="main-loader-section">
+        <button id="main-load-btn" class="action-btn primary" disabled>Initialize & Start Chat</button>
+        <div id="global-status-text" class="global-status-text">
+          Please download or load both models to start the chat.
+        </div>
+      </div>
+
+      <div id="local-file-guidelines" class="guidelines-card">
+        <h3>Local Model Guidelines</h3>
+        <p>If Hugging Face is blocked in your network, you can load local files:</p>
+        <ul>
+          <li><strong>LLM:</strong> Gemma 2B (<code>gemma-4-E2B-it-web.task</code>) or Gemma 4B (<code>gemma-4-E4B-it-web.task</code>).</li>
+          <li><strong>Embedder:</strong> USE (<code>universal_sentence_encoder.tflite</code>) or MobileBERT (<code>bert_embedder.tflite</code>).</li>
+        </ul>
+        <p class="guidelines-note">Note: Once imported, models are persistently cached inside the browser database (IndexedDB) for future launches.</p>
+      </div>
+    </div>
+    
+    <main id="chat-container" class="hidden">
+      <div class="message system-message">
+        <p>Welcome! I'm your local AI assistant running on LiteRT-LM. I can read the current page.</p>
+      </div>
+    </main>
+    
+    <div id="input-area" class="input-area glass-footer hidden">
+      <textarea id="prompt-input" placeholder="Ask something about this page..." rows="1"></textarea>
+      <button id="send-btn" disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </div>
+  </div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

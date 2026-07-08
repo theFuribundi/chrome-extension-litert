@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" modified="2026-06-16T00:55:43.806Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.0.0 Chrome/120.0.0.0 Electron/28.0.0 Safari/537.36" version="24.0.0" type="device">
+  <diagram id="diagram_id" name="LiteRT-LM Architecture">
+    <mxGraphModel dx="1200" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== NODES ==================== -->
+
+        <!-- User Actor -->
+        <mxCell id="node_2" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="50" y="240" width="30" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Chrome Extension MV3 Container -->
+        <mxCell id="node_mv3" value="Chrome Extension MV3" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;startSize=23;" vertex="1" parent="1">
+          <mxGeometry x="220" y="110" width="560" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="node_3" value="&lt;b&gt;background.js&lt;/b&gt;&lt;br&gt;Background Service Worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="node_mv3">
+          <mxGeometry x="30" y="50" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="node_5" value="&lt;b&gt;content.js&lt;/b&gt;&lt;br&gt;Content Script&lt;br&gt;(DOM Parser &amp;amp; Interaction)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="node_mv3">
+          <mxGeometry x="30" y="190" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="node_4" value="&lt;b&gt;sidepanel.js / HTML&lt;/b&gt;&lt;br&gt;Side Panel UI &amp;amp; ReAct Loop&lt;br&gt;(Core Coordinator)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="node_mv3">
+          <mxGeometry x="300" y="80" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Browser Storage & APIs Container -->
+        <mxCell id="node_storage" value="Browser Storage &amp;amp; APIs" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;startSize=23;" vertex="1" parent="1">
+          <mxGeometry x="880" y="110" width="260" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="node_6" value="&lt;b&gt;IndexedDB Cache&lt;/b&gt;&lt;br&gt;Model Caches (Blobs)" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="node_storage">
+          <mxGeometry x="30" y="50" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="node_7" value="&lt;b&gt;chrome.tabs API&lt;/b&gt;&lt;br&gt;Tab state &amp;amp; event listeners" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="node_storage">
+          <mxGeometry x="30" y="190" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Hybrid Search Database Container -->
+        <mxCell id="node_database" value="Hybrid Search Database" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#b85450;startSize=23;" vertex="1" parent="1">
+          <mxGeometry x="880" y="470" width="260" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="node_8" value="&lt;b&gt;MiniSearch&lt;/b&gt;&lt;br&gt;Keyword Index (in-memory)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#b85450;" vertex="1" parent="node_database">
+          <mxGeometry x="30" y="45" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="node_9" value="&lt;b&gt;Vector Embeddings&lt;/b&gt;&lt;br&gt;Local Semantic Database" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#b85450;" vertex="1" parent="node_database">
+          <mxGeometry x="30" y="140" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- External Hugging Face -->
+        <mxCell id="node_13" value="&lt;b&gt;Hugging Face Hub&lt;/b&gt;&lt;br&gt;Remote Model Repo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="880" y="20" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- RRF Fusion Search -->
+        <mxCell id="node_10" value="&lt;b&gt;RRF Fusion Search&lt;/b&gt;&lt;br&gt;Reciprocal Rank Fusion Reranker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="520" y="470" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- WebGPU Runtime stack (stacked vertically below coordinator) -->
+        <mxCell id="node_11" value="&lt;b&gt;WebGPU &amp;amp; WASM Runtime&lt;/b&gt;&lt;br&gt;LiteRT-LM / MediaPipe Tasks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="520" y="600" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="node_12" value="&lt;b&gt;Local GPU Acceleration&lt;/b&gt;&lt;br&gt;Client Hardware" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="520" y="730" width="220" height="60" as="geometry" />
+        </mxCell>
+
+
+        <!-- ==================== EDGES (CONNECTIONS) ==================== -->
+
+        <!-- Edge User -> BP -->
+        <mxCell id="edge_14" value="Clicks extension icon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_2" target="node_3">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="65, 190" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge BP -> SP -->
+        <mxCell id="edge_15" value="Opens Side Panel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_3" target="node_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge SP -> IDB -->
+        <mxCell id="edge_16" value="1. Check Cache" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.15;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_4" target="node_6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge SP -> HF -->
+        <mxCell id="edge_17" value="2a. Download if missing" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.05;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_4" target="node_13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge HF -> IDB -->
+        <mxCell id="edge_18" value="2b. Save model Blobs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_13" target="node_6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge SP -> WGPU -->
+        <mxCell id="edge_19" value="4. Load model Blobs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_4" target="node_11">
+          <mxGeometry x="0.25" y="-10" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="570" y="380" />
+              <mxPoint x="575" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge WGPU -> GPU -->
+        <mxCell id="edge_20" value="5. Compile WebGPU Shaders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_11" target="node_12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge TabsAPI -> SP -->
+        <mxCell id="edge_21" value="6. Tab events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_7" target="node_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge SP -> CS -->
+        <mxCell id="edge_22" value="7. GET_PAGE_SEGMENTS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_4" target="node_5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="280" />
+              <mxPoint x="310" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge CS -> SP -->
+        <mxCell id="edge_23" value="8. Page segments data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_5" target="node_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge SP -> MS -->
+        <mxCell id="edge_24" value="9a. Index text" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_4" target="node_8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge SP -> VDB -->
+        <mxCell id="edge_25" value="9b. Embed &amp;amp; index text vectors" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.95;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_4" target="node_9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge User -> SP -->
+        <mxCell id="edge_26" value="10. Inputs Prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_2" target="node_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge SP -> WGPU (11. Send prompt) -->
+        <mxCell id="edge_27" value="11. Run ReAct Loop (send prompt)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_4" target="node_11">
+          <mxGeometry x="-0.1" y="-15" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="685" y="380" />
+              <mxPoint x="685" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge WGPU -> RRF (13a. Tool query) -->
+        <mxCell id="edge_28" value="13a. Tool call: query_db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_11" target="node_10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge SP -> RRF -->
+        <mxCell id="edge_29" value="13b. Query database" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_4" target="node_10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="440" />
+              <mxPoint x="575" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge RRF -> MS -->
+        <mxCell id="edge_30" value="13c. Keyword ranking" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_10" target="node_8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="488" />
+              <mxPoint x="800" y="555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge RRF -> VDB -->
+        <mxCell id="edge_31" value="13c. Semantic similarity" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_10" target="node_9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="523" />
+              <mxPoint x="800" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge RRF -> SP -->
+        <mxCell id="edge_32" value="13d. Return Top 4 segments" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_10" target="node_4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="685" y="430" />
+              <mxPoint x="465" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge WGPU -> SP (Final answer) -->
+        <mxCell id="edge_33" value="14. Output Final Response" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0.1;exitY=0;exitDx=0;exitDy=0;entryX=0.15;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_11" target="node_4">
+          <mxGeometry x="0.2" y="-15" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="542" y="380" />
+              <mxPoint x="333" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge SP -> User -->
+        <mxCell id="edge_34" value="15. Display answer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.15;exitDx=0;exitDy=0;entryX=1;entryY=0.1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="node_4" target="node_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
