@@ -33,7 +33,7 @@ Follow these steps to load the extension into your Chrome browser:
 
 1. **Locate the Build Directory**:
    The built extension resides in the `dist` directory:
-   `C:\Users\Kevin\.gemini\antigravity\scratch\chrome-extension-litert\dist`
+   `C:\Users\<Username>\Downloads\chrome-extension-litert\dist`
    
 2. **Open Extensions Page**:
    Open a tab in Chrome and navigate to **`chrome://extensions/`**.
@@ -44,7 +44,7 @@ Follow these steps to load the extension into your Chrome browser:
 4. **Load the Unpacked Extension**:
    * Click the **Load unpacked** button in the top-left corner.
    * Select the **`dist`** folder located inside the project path:
-     `C:\Users\Kevin\.gemini\antigravity\scratch\chrome-extension-litert\dist`
+     `C:\Users\<Username>\Downloads\chrome-extension-litert\dist`
 
 5. **Verify**:
    You should now see the card **"LiteRT-LM Chrome Extension PoC"** in your list of active extensions.
